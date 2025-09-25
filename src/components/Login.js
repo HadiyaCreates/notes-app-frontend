@@ -36,12 +36,43 @@ const Login = () => {
 //     });
 //   }
 // };
+// const handleLogin = async (e) => {
+//   e.preventDefault();
+//   try {
+//     const res = await API.post("/auth/login", { email, password });
+
+//     // Store token & user info
+//     localStorage.setItem("token", res.data.token);
+//     localStorage.setItem("email", res.data.email);
+//     localStorage.setItem("role", res.data.role);
+//     localStorage.setItem("tenant", res.data.tenant);
+
+//     Swal.fire({
+//       position: "center",
+//       icon: "success",
+//       title: "Login Successful!",
+//       showConfirmButton: false,
+//       timer: 1500
+//     });
+
+//     navigate("/notes"); // redirect after login
+//   } catch (err) {
+//     console.error(err.response || err); // log full error
+//     Swal.fire({
+//       position: "center",
+//       icon: "error",
+//       title: "Oops...",
+//       text: err.response?.data?.error || "Login failed",
+//       showConfirmButton: true
+//     });
+//   }
+// };
 const handleLogin = async (e) => {
   e.preventDefault();
-  try {
-    const res = await API.post("/auth/login", { email, password });
 
-    // Store token & user info
+  try {
+    const res = await API.post("/auth/login", { email, password }); // send exactly what user types
+
     localStorage.setItem("token", res.data.token);
     localStorage.setItem("email", res.data.email);
     localStorage.setItem("role", res.data.role);
@@ -57,7 +88,7 @@ const handleLogin = async (e) => {
 
     navigate("/notes"); // redirect after login
   } catch (err) {
-    console.error(err.response || err); // log full error
+    console.error(err.response || err); 
     Swal.fire({
       position: "center",
       icon: "error",
