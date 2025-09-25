@@ -111,8 +111,8 @@ import AddUser from "./components/AddUser";
 
 function App() {
   const token = localStorage.getItem("token");
-  const role = localStorage.getItem("role");
-  const tenantSlug = localStorage.getItem("tenant");
+  const role = localStorage.getItem("role")?.toUpperCase();
+const tenantSlug = localStorage.getItem("tenant")?.toLowerCase();
 
   return (
     <Router>
@@ -120,14 +120,15 @@ function App() {
         <Route path="/login" element={<Login />} />
 
         {/* Dashboard protected: only admin Globex */}
-        <Route
-          path="/dashboard"
-          element={
-            token && role === "ADMIN" && tenantSlug === "Globex"
-              ? <Dashboard />
-              : <Navigate to="/notes" />
-          }
-        />
+  <Route
+  path="/dashboard"
+  element={
+    token && role === "ADMIN" && tenantSlug === "globex"
+      ? <Dashboard />
+      : <Navigate to="/notes" />
+  }
+/>
+
 
         {/* Notes accessible to everyone with token */}
         <Route

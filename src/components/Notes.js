@@ -6,15 +6,17 @@ import { useNavigate } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import Swal from "sweetalert2";
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = "https://notes-app-backend-sandy.vercel.app/";
 
 export default function Notes() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const token = localStorage.getItem("token");
-  const role = localStorage.getItem("role");
-  const tenantSlug = localStorage.getItem("tenant");
+  // const role = localStorage.getItem("role");
+  // const tenantSlug = localStorage.getItem("tenant");
+  const role = localStorage.getItem("role")?.toUpperCase();
+const tenantSlug = localStorage.getItem("tenant")?.toLowerCase();
   const email = localStorage.getItem("email");
   const navigate = useNavigate();
 
@@ -155,14 +157,16 @@ export default function Notes() {
       {/* Bottom Buttons */}
       <div className="flex flex-col gap-3">
         {/* Dashboard only for admin Globex */}
-        {role === "ADMIN" && tenantSlug === "Globex" && (
-          <button
-            onClick={() => navigate("/dashboard")}
-            className="w-full py-2 text-gray-700 hover:bg-gray-200 rounded text-left transition"
-          >
-            Dashboard
-          </button>
-        )}
+       
+{role === "ADMIN" && tenantSlug === "globex" && (
+<button
+  onClick={() => navigate("/dashboard")}
+  className="w-full py-2 text-gray-700 hover:bg-gray-200 rounded text-left transition"
+>
+  Dashboard
+</button>
+
+)}
 
         <button
           onClick={() => navigate("/view-all-notes")}

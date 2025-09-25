@@ -12,7 +12,7 @@ function NoteCard({ note, onDelete, onUpdate }) {
   const handleSave = async () => {
     try {
       const res = await axios.put(
-        `http://localhost:5000/notes/${note._id}`,
+        `https://notes-app-backend-sandy.vercel.app/notes/${note._id}`,
         { title, content },
         { headers: { Authorization: `Bearer ${token}` } }
       );
