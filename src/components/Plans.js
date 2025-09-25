@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-const API_BASE = "https://notes-app-backend-sandy.vercel.app/";
+const API_BASE = "https://notes-app-backend-sandy.vercel.app";
 
 export default function Plans() {
   const token = localStorage.getItem("token");

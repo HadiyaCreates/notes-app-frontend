@@ -6,7 +6,7 @@ import { FiPlus, FiTrash2 } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 
-const API_BASE = "https://notes-app-backend-sandy.vercel.app/";
+const API_BASE = "https://notes-app-backend-sandy.vercel.app";
 
 export default function Dashboard() {
   const [users, setUsers] = useState([]);

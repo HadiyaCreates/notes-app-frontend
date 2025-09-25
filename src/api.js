@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://notes-app-backend-sandy.vercel.app/", // later replace with Vercel backend URL
+  baseURL: "https://notes-app-backend-sandy.vercel.app", // later replace with Vercel backend URL
 });
 
 // Attach token to requests
