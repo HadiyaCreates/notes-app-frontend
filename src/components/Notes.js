@@ -360,21 +360,23 @@ useEffect(() => {
                 <p className="text-gray-800 text-sm font-bold">
                   Role: <span className="font-normal">{role}</span>
                 </p>
-                <p className="text-gray-800 text-sm font-bold">
-                  Tenant: <span className="font-normal">{tenantSlug}</span>
-                </p>
+           <p className="text-gray-800 text-sm font-bold">
+  Tenant: <span className="font-normal">{tenantSlug?.charAt(0).toUpperCase() + tenantSlug?.slice(1)}</span>
+</p>
+
               </div>
             </div>
 
             <div className="flex flex-col gap-3">
-              {role === "ADMIN" && tenantSlug === "globex" && (
-                <button
-                  onClick={() => navigate("/dashboard")}
-                  className="w-full py-2 text-gray-700 hover:bg-gray-200 rounded text-left transition"
-                >
-                  Dashboard
-                </button>
-              )}
+            {/* Dashboard for all admins */}
+{role === "ADMIN" && (
+  <button
+    onClick={() => navigate("/dashboard")}
+    className="w-full py-2 text-gray-700 hover:bg-gray-200 rounded text-left transition"
+  >
+    Dashboard
+  </button>
+)}
 
               <button
                 onClick={() => navigate("/view-all-notes")}
